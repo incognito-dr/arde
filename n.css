@@ -261,3 +261,8 @@ body{font-size:15px;line-height:1.6}
 .tn-i{filter:none}
 .rb :is(h1,h2,p),.sec :is(h2,h3,p,.row,figcaption),.tn header .lg,.foot :is(h2,h3,p,li),.nav :is(a,button):not(.act){filter:url(#tinta)}
 .tn :is(h3,p) {filter:url(#tinta)}
+
+/* Mesas de lanzamiento: solo WhatsApp, el mapa llega después */
+.ms{padding-bottom:clamp(40px,6vw,90px)}.ms .ms-p{margin:clamp(16px,2vw,26px) 0 clamp(26px,3vw,40px);max-width:26em;color:var(--mute)}
+.nights .row .go{white-space:nowrap}
+@media(max-width:560px){.ms .act{width:100%}}
