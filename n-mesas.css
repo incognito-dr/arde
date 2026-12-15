@@ -1,0 +1,17 @@
+/* arde · Mesas sobre la web negra: el recorrido y su rejilla son los de v8.css; aquí solo se le quita lo que choca
+   con n.css y se pasa el texto corrido a la sans del sistema. Las fuentes de marca quedan en el titular. */
+html,body{background:#0A0A0A}
+body.is-flow{text-transform:none;font:400 15px/1.5 var(--sans);color:var(--ink)}
+body.is-flow main{padding-top:var(--nav)}
+.is-flow{--rule:#262626;--k:#0A0A0A;--w:#EEECE5;--mute:#8F8D88}
+.is-flow .label,.is-flow .steps button,.is-flow .legend{text-transform:none;letter-spacing:0;font-size:13px}
+.is-flow .text{text-transform:none;font-size:15px;line-height:1.5}
+.is-flow .lock .ab{font-family:Termina,var(--sans);text-transform:lowercase}
+.is-flow .lock .df{color:var(--red);font-size:inherit;line-height:inherit;white-space:normal}
+.is-flow .flow .act{background:var(--ink);color:#0A0A0A}
+.is-flow .flow .act:hover{background:var(--red);color:#fff}
+.is-flow .flow .tl{border-bottom:0;padding-bottom:0}
+.is-flow .foot{margin-top:clamp(56px,8vw,110px)}
+.is-flow .nav-links .btn{display:none}
+.is-flow .s1-lock{display:flex;align-items:flex-end}
+.is-flow .m-t{font-size:clamp(110px,13vw,200px)}
