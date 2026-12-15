@@ -267,16 +267,18 @@ body{font-size:15px;line-height:1.6}
 .nights .row .go{white-space:nowrap}
 @media(max-width:560px){.ms .act{width:100%}}
 
-/* flyers por noche (15 dic): uno por fecha, contenidos, nunca a sangre. En teléfono se pasan con el dedo */
-.fls{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
-.fl{display:block}
+/* flyers por noche (15 dic): uno por fecha, chicos y contenidos. En teléfono van en fila y se pasan con el dedo */
+.fls{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.2vw,18px)}
+.fl{display:block;min-width:0}
 .fl img{height:auto;aspect-ratio:4/5}
-.fl-b{display:flex;justify-content:space-between;gap:12px;padding:12px 0 0;font-size:14px}
+.fl-b{display:flex;flex-direction:column;gap:2px;padding:10px 0 0;font-size:13px;line-height:1.35}
 .fl-b .go{color:var(--mute);white-space:nowrap}
 .fl:hover .fl-b .go{color:var(--red)}.fl:hover .arr{transform:translateX(4px)}
-.nights .fls+.after{padding-top:28px}
+.nights .fls+.after{padding-top:24px}
+@media(max-width:1100px){.fls{grid-template-columns:repeat(3,1fr);max-width:640px}}
 @media(max-width:860px){
-  .fls{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--m)*-1);padding:0 var(--m);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .fls{display:flex;max-width:none;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;margin:0 calc(var(--m)*-1);padding:0 var(--m);scroll-padding:0 var(--m);scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .fls::-webkit-scrollbar{display:none}
-  .fl{flex:0 0 78%;scroll-snap-align:center}
+  .fl{flex:0 0 42%;scroll-snap-align:start}
+  .fl-b{font-size:12px;padding-top:8px}
 }
