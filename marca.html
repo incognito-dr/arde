@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Marca · arde</title>
+<meta name="description" content="Kit de marca de arde para promotores.">
+<meta property="og:title" content="Marca · arde">
+<meta property="og:description" content="Kit de marca de arde para promotores.">
+<meta property="og:image" content="https://arde.do/assets/compartir.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/pt-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/deformica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="arde.css?v=967fa8f134">
+<script defer src="config.js?v=967fa8f134"></script>
+<script defer src="arde.js?v=967fa8f134"></script>
+</head>
+<body class="marca inside">
+
+<a class="skip" href="#contenido">ir al contenido</a>
+<header class="mast">
+  <a class="brand" href="index.html" aria-label="arde, inicio"><i class="lg lg-emblem"></i></a>
+  <nav aria-label="Principal"><a href="mesas.html">mesas</a><a href="el-lugar.html">el lugar</a><a href="carta.html">carta</a><a href="https://www.instagram.com/arde____________/" target="_blank" rel="noopener">instagram <svg class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></nav>
+  <a class="calendar" aria-haspopup="dialog" href="#noches"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v6M16 2v6M7 14h3M13 14h3M7 17h3"/></svg> calendario</a>
+  <button type="button" class="open-menu" aria-label="Abrir menú" aria-haspopup="dialog" aria-controls="menu"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M1 8h22M1 16h22"/></svg></button>
+</header>
+<dialog id="menu" aria-label="Menú">
+  <div class="menu-head"><a href="index.html" aria-label="arde, inicio"><i class="lg lg-wordmark"></i></a>
+  <button type="button" data-close aria-label="Cerrar menú" autofocus><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
+  <nav aria-label="Navegación móvil"><a href="index.html">inicio</a><a href="el-lugar.html">el lugar</a><a href="carta.html">carta</a><a href="mesas.html" class="menu-reserve">reservar mesa <svg class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a></nav>
+  <div class="menu-base"><a href="https://www.instagram.com/arde____________/" target="_blank" rel="noopener">instagram <svg class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a><button data-door>restricciones</button><a href="marca.html">marca</a></div>
+  <div class="menu-record"><img loading="lazy" src="assets/premium/firma.webp" alt=""></div>
+  <p>Av. Tiradentes 26, Naco<br>Santo Domingo, RD</p>
+</dialog>
+<main id="contenido">
+
+<div class="still"><picture><source media="(max-width: 700px)" srcset="assets/ph/0003-s.webp">
+    <img src="assets/ph/0003.webp" alt="El emblema de arde sobre terciopelo rojo" draggable="false" fetchpriority="high"></picture>
+      <h1 class="display">marca</h1></div>
+<section class="kit" aria-label="Kit de marca">
+  <p class="kit-intro">Logos, tira y plantilla de arte para promotores. Pide la clave al equipo de arde.</p>
+  <form id="kit-key" autocomplete="off">
+    <label for="kit-pass">clave</label>
+    <div class="kit-row"><input id="kit-pass" type="password" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
+    <button class="action" type="submit">abrir <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div>
+  </form>
+  <p id="kit-note" role="status"></p>
+  <div id="kit-list" hidden></div>
+</section>
+<script>// Kit de marca: los archivos están cifrados en assets/marca. La clave abre el índice y cada descarga se descifra aquí mismo.
+(() => {
+  const form = document.getElementById('kit-key'); if (!form) return;
+  const input = form.querySelector('input'), note = document.getElementById('kit-note'), list = document.getElementById('kit-list');
+  const VUELTAS = 600000; let llave;
+  const leer = async name => new Uint8Array(await (await fetch('assets/marca/' + name + '.bin')).arrayBuffer());
+  const abrir = async bytes => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, llave, bytes.slice(12)));
+  const peso = n => n > 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const clave = input.value.toUpperCase().replace(/\s+/g, ''); if (!clave) return;
+    form.classList.add('busy'); note.textContent = 'abriendo';
+    try {
+      const cab = await leer('indice');
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveKey']);
+      llave = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: cab.slice(0, 16), iterations: VUELTAS, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      const indice = JSON.parse(new TextDecoder().decode(await abrir(cab.slice(16))));
+      pintar(indice); form.hidden = true; note.textContent = '';
+    } catch (x) { note.textContent = 'esa clave no abre el kit.'; input.select(); }
+    form.classList.remove('busy');
+  });
+  function pintar(indice) {
+    const grupos = [...new Set(indice.map(f => f.grupo))];
+    list.innerHTML = grupos.map(g => `<section><h2>${g === 'todo' ? 'todo el kit' : g}</h2>` + indice.filter(f => f.grupo === g)
+      .map(f => `<button type="button" data-id="${f.id}"><span>${f.nombre}</span><small>${peso(f.peso)}</small></button>`).join('') + '</section>').join('');
+    list.hidden = false;
+    list.addEventListener('click', async e => {
+      const b = e.target.closest('button[data-id]'); if (!b || b.disabled) return;
+      const f = indice.find(x => x.id === b.dataset.id); b.disabled = true;
+      try {
+        const url = URL.createObjectURL(new Blob([await abrir(await leer(f.id))], { type: f.tipo }));
+        const a = Object.assign(document.createElement('a'), { href: url, download: f.nombre });
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      } catch (x) { note.textContent = 'no se pudo descargar. intenta de nuevo.'; }
+      b.disabled = false;
+    });
+  }
+})();
+</script>
+</main>
+<dialog id="noches" aria-labelledby="nights-title">
+  <div class="door-top"><h2 id="nights-title">calendario</h2>
+  <button type="button" data-close aria-label="Cerrar calendario" autofocus><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
+  <div id="programa" class="posters list"><a class="flyer" data-cover="c1" href="mesas.html?dia=jueves&amp;fecha=2026-12-17" data-dia="2026-12-17" aria-label="Reservar el jueves 17 de diciembre">
+  <img width="1080" height="1350" src="assets/fl/1-s.webp" srcset="assets/fl/1-s.webp 480w, assets/fl/1.webp 1080w" sizes="46px" alt="" loading="lazy">
+  <time datetime="2026-12-17">jueves 17<span> dic.</span></time><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a><a class="flyer" data-cover="b2" href="mesas.html?dia=viernes&amp;fecha=2026-12-18" data-dia="2026-12-18" aria-label="Reservar el viernes 18 de diciembre">
+  <img width="1080" height="1350" src="assets/fl/2-s.webp" srcset="assets/fl/2-s.webp 480w, assets/fl/2.webp 1080w" sizes="46px" alt="" loading="lazy">
+  <time datetime="2026-12-18">viernes 18<span> dic.</span></time><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a><a class="flyer" data-cover="d1" href="mesas.html?dia=sabado&amp;fecha=2026-12-19" data-dia="2026-12-19" aria-label="Reservar el sábado 19 de diciembre">
+  <img width="1080" height="1350" src="assets/fl/3-s.webp" srcset="assets/fl/3-s.webp 480w, assets/fl/3.webp 1080w" sizes="46px" alt="" loading="lazy">
+  <time datetime="2026-12-19">sábado 19<span> dic.</span></time><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a><a class="flyer" data-cover="d2" href="mesas.html?dia=jueves&amp;fecha=2026-12-24" data-dia="2026-12-24" aria-label="Reservar el jueves 24 de diciembre">
+  <img width="1080" height="1350" src="assets/fl/4-s.webp" srcset="assets/fl/4-s.webp 480w, assets/fl/4.webp 1080w" sizes="46px" alt="" loading="lazy">
+  <time datetime="2026-12-24">jueves 24<span> dic.</span></time><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a><a class="flyer" data-cover="b1e" href="mesas.html?dia=viernes&amp;fecha=2026-12-25" data-dia="2026-12-25" aria-label="Reservar el viernes 25 de diciembre">
+  <img width="1080" height="1350" src="assets/fl/5-s.webp" srcset="assets/fl/5-s.webp 480w, assets/fl/5.webp 1080w" sizes="46px" alt="" loading="lazy">
+  <time datetime="2026-12-25">viernes 25<span> dic.</span></time><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a><a class="flyer" data-cover="d4" href="mesas.html?dia=sabado&amp;fecha=2026-12-26" data-dia="2026-12-26" aria-label="Reservar el sábado 26 de diciembre">
+  <img width="1080" height="1350" src="assets/fl/6-s.webp" srcset="assets/fl/6-s.webp 480w, assets/fl/6.webp 1080w" sizes="46px" alt="" loading="lazy">
+  <time datetime="2026-12-26">sábado 26<span> dic.</span></time><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
+  <p>jueves, viernes y sábado · M&nbsp;+23 · H&nbsp;+25</p>
+</dialog>
+
+<footer>
+  <div class="tail">
+    <a class="foot-logo" href="index.html" aria-label="arde, inicio"><i class="lg lg-sign"></i></a>
+    <div><a href="https://www.google.com/maps/search/?api=1&query=Av.+Tiradentes+26%2C+Naco%2C+Santo+Domingo" target="_blank" rel="noopener">Av. Tiradentes 26, Naco <svg class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a><br>Santo Domingo, RD</div>
+    <div>jueves, viernes y sábado<br>M&nbsp;+23 · H&nbsp;+25</div>
+    <div><a href="https://www.instagram.com/arde____________/" target="_blank" rel="noopener">instagram <svg class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a><br><button data-door>restricciones</button><br><a href="marca.html">marca</a></div>
+    <a href="mesas.html" class="action">reservar mesa <svg class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+  </div>
+  <div class="legal"><p>© 2026 arde</p><p>Nos reservamos el derecho de admisión. El consumo excesivo de alcohol es perjudicial para la salud.</p><p>Suena en L-Acoustics</p></div>
+</footer>
+<dialog id="door" aria-labelledby="door-title">
+  <div class="door-top"><h2 id="door-title">restricciones</h2>
+  <button type="button" data-close aria-label="Cerrar restricciones" autofocus><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
+  <p>M&nbsp;+23 · H&nbsp;+25 · con cédula</p>
+  <h3>no se permite la entrada con</h3>
+  <ul><li>gorras, gafas, t-shirts, shorts o tenis</li><li>sustancias prohibidas</li><li>armas blancas o de fuego</li></ul>
+  <p>No se admite a personas en estado de embriaguez.</p>
+  <p>Nos reservamos el derecho de admisión.</p>
+  <p>El consumo excesivo de alcohol es perjudicial para la salud.</p>
+</dialog>
+</body>
+</html>
