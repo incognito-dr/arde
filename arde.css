@@ -551,3 +551,35 @@ select{color-scheme:dark;color:var(--paper);font-size:clamp(17px,5.5vw,25px)}
 #kit-list button:hover{color:var(--r)}#kit-list button:disabled{opacity:.5}
 #kit-list section:first-child button{font-size:clamp(17px,4.6vw,21px);padding-block:20px}
 @media(min-width:900px){.kit{max-width:min(94%,720px);padding-inline:clamp(22px,3.9vw,78px);padding-block:calc(var(--h) + 28px) 90px}}
+
+/* Mapa de mesas (16 dic) */
+.map{margin-top:18px;border-top:1px solid var(--hair);padding-top:14px}
+.map-head{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--dim)}
+.map-head span:last-child{color:var(--paper)}
+.map svg{display:block;width:100%;height:auto;margin:12px 0 10px;touch-action:manipulation}
+.map .wall{fill:none;stroke:var(--paper);stroke-width:5}
+.map .wall.thin{stroke-width:3;stroke:#8d8a84}
+.map .zone{fill:#f4f0e70d;stroke:#f4f0e766;stroke-width:1.5;stroke-dasharray:5 6}
+.map .stage{fill:#ec052924;stroke:var(--r);stroke-width:1.5;stroke-dasharray:3 6}
+.map .dj{stroke:var(--paper);stroke-width:5}
+.map .bar{fill:#ec05291f;stroke:#8d8a84;stroke-width:1.5}
+.map .stool{fill:none;stroke:#6b6863;stroke-width:2}
+.map .col{fill:#4a4844}
+.map .lbl{font:400 21px PT,ui-monospace,monospace;fill:var(--paper)}
+.map .lbl.dim{fill:#8d8a84}
+.map .t{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.map .t .seat{fill:#ec05291c;stroke:var(--r);stroke-width:3.5;stroke-linejoin:round}
+.map .t .tag{fill:var(--k);stroke:var(--paper);stroke-width:2.5}
+.map .t text{font:400 19px PT,ui-monospace,monospace;fill:var(--paper);text-anchor:middle;pointer-events:none}
+.map .t.vip .seat{stroke:var(--paper);fill:#f4f0e714}
+.map .t.vip[aria-pressed=true] .seat{fill:var(--paper)}
+.map .t.vip text{font-size:17px}
+.map .t[aria-pressed=true] .seat{fill:var(--r)}
+.map .t[aria-pressed=true] .tag{fill:var(--paper)}
+.map .t[aria-pressed=true] text{fill:var(--k)}
+.map .t:focus-visible .tag{stroke:var(--r);stroke-width:4}
+.map-pick{font-size:14px;color:var(--paper);min-height:1.45em}
+.map-vip{font-size:12px;color:var(--dim);margin-top:4px}
+@media (min-width:900px){.map-vip{font-size:14px}}
+.map-cap{font-size:12px;color:var(--dim);margin-top:4px}
+@media (min-width:900px){.map-cap{font-size:14px}}

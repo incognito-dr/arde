@@ -355,7 +355,6 @@
   function booking() {
     const params = new URLSearchParams(location.search);
     const night = $('#night');
-    const count = $('#count');
     const wa = $('#whatsapp');
     const phone = config.whatsapp || new URL(wa.href).pathname.slice(1);
     const share = $('#share');
@@ -365,13 +364,29 @@
       render();
       night.focus();
     });
+    const pick = $('.map-pick');
+    const minimum = (($('.map-head span:last-child') || {}).textContent || '').replace('consumo mínimo ', '');
+    const label = wa.firstChild;
+    let table = '';
+    all('.map .t').forEach(g => {
+      const choose = () => {
+        table = table === g.dataset.mesa ? '' : g.dataset.mesa;
+        all('.map .t').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.mesa === table)));
+        message();
+      };
+      g.addEventListener('click', choose);
+      g.addEventListener('keydown', e => {if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); choose();}});
+    });
     function message() {
-      const people = Number(count.value);
-      $('[data-step="-1"]').disabled = people === 0;
-      $('[data-step="1"]').disabled = people >= 999;
-      const group = people ? ' para ' + people + (people === 1 ? ' persona' : ' personas') : '';
+      const group = '';
       const when = night.value ? ' el ' + pretty(night.value) : '';
-      const text = 'Quiero reservar una mesa en ARDE' + when + group + '.';
+      const vip = table.startsWith('VIP');
+      const text = (vip ? 'Quiero saber la disponibilidad del VIP en ARDE'
+        : 'Quiero reservar ' + (table ? 'la mesa ' + table : 'una mesa') + ' en ARDE') + when + group + '.';
+      label.textContent = vip ? 'consultar VIP por WhatsApp' : 'reservar por WhatsApp';
+      pick.textContent = vip ? 'VIP · consumo mínimo ' + minimum + ' · disponibilidad por WhatsApp.'
+        : table ? 'Mesa ' + table + ' · consumo mínimo ' + minimum + '.'
+        : 'Toca una mesa del mapa, o reserva sin elegir.';
       if (night.value) {
         wa.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
         wa.removeAttribute('aria-disabled');
@@ -423,14 +438,6 @@
       $('.expired').hidden = true;
       select();
     });
-    count.addEventListener('input', () => {
-      count.value = count.value.replace(/\D/g, '').replace(/^0+/, '');
-      message();
-    });
-    all('[data-step]').forEach(b => b.addEventListener('click', () => {
-      count.value = Math.min(999, Math.max(0, Number(count.value) + Number(b.dataset.step))) || '';
-      message();
-    }));
     wa.addEventListener('click', event => {
       if (!updated().dates.includes(night.value)) {
         event.preventDefault();
