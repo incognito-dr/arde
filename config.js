@@ -1,4 +1,4 @@
-window.ARDE_CONFIG = { whatsapp: "18495388868", desde: "2026-12-17", reservas: "whatsapp", llegada: "" };
+window.ARDE_CONFIG = { whatsapp: "18096496048", desde: "2026-12-17", reservas: "whatsapp", llegada: "" };
 // whatsapp: solo dígitos, con código de país. desde: primera noche (AAAA-MM-DD); antes de ese día no se ofrecen fechas.
 // reservas: "whatsapp" (como siempre) o "toi" (el paso 3 registra la reserva en el punto de venta y luego ofrece WhatsApp).
 // llegada: hora fija de llegada que se manda a TOi, "HH:MM" en 24 horas. Mientras esté vacía, "toi" no se enciende.
