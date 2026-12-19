@@ -378,6 +378,10 @@
     let table = '';
     all('.map .t').forEach(g => {
       const choose = () => {
+        if (g.classList.contains('off')) {
+          pick.textContent = (g.dataset.mesa.startsWith('VIP') ? 'Ese VIP' : 'La mesa ' + g.dataset.mesa) + ' ya no está disponible esa noche. Elige otra.';
+          return;
+        }
         table = table === g.dataset.mesa ? '' : g.dataset.mesa;
         all('.map .t').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.mesa === table)));
         message();
@@ -403,7 +407,23 @@
         wa.setAttribute('aria-disabled', 'true');
       }
     }
+    // mesas ya tomadas por noche (config.ocupadas): se apagan en el mapa y no se pueden elegir.
+    function occupied() {
+      const off = (config.ocupadas || {})[night.value] || [];
+      all('.map .t').forEach(g => {
+        const is = off.includes(g.dataset.mesa);
+        g.classList.toggle('off', is);
+        if (is) g.setAttribute('aria-disabled', 'true'); else g.removeAttribute('aria-disabled');
+        if (!g.dataset.label) g.dataset.label = g.getAttribute('aria-label');
+        g.setAttribute('aria-label', is ? (g.dataset.mesa.startsWith('VIP') ? 'VIP' : 'Mesa ' + g.dataset.mesa) + ', no disponible' : g.dataset.label);
+      });
+      if (off.includes(table)) {
+        table = '';
+        all('.map .t').forEach(o => o.setAttribute('aria-pressed', 'false'));
+      }
+    }
     function select() {
+      occupied();
       result.textContent = '';
       share.hidden = !night.value || !(navigator.share || navigator.clipboard?.writeText);
       markNight(night.value);
