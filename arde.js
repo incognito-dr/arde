@@ -396,7 +396,7 @@
       const text = (vip ? 'Quiero saber la disponibilidad del ' + table + ' en ARDE'
         : 'Quiero reservar ' + (table ? 'la mesa ' + table : 'una mesa') + ' en ARDE') + when + group + '.';
       label.textContent = vip ? 'consultar ' + table + ' por WhatsApp' : 'reservar por WhatsApp';
-      pick.textContent = vip ? table + ' · consumo mínimo ' + minimum + ' · disponibilidad por WhatsApp.'
+      pick.textContent = vip ? table + ' · hasta 10 personas · precio y disponibilidad por WhatsApp.'
         : table ? 'Mesa ' + table + ' · consumo mínimo ' + minimum + '.'
         : 'Toca una mesa del mapa, o reserva sin elegir.';
       if (night.value) {
