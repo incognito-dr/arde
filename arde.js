@@ -358,6 +358,14 @@
     const wa = $('#whatsapp');
     const phone = config.whatsapp || new URL(wa.href).pathname.slice(1);
     const share = $('#share');
+    // aviso a la hoja de reservas: solo la noche y la mesa, sin datos de la persona. Si falla, no pasa nada.
+    wa.addEventListener('click', () => {
+      if (!config.hoja || !night.value || !wa.href) return;
+      try {
+        fetch(config.hoja, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body: JSON.stringify({noche: night.value, mesa: table})}).catch(() => {});
+      } catch (e) {}
+    });
     const result = $('.share-result');
     sharing(share, () => {
       if (updated().dates.includes(night.value)) return night.value;
