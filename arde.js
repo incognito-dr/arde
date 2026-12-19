@@ -475,15 +475,26 @@
     });
     refresh.push(render);
     render();
-    // la hoja de reservas manda las mesas tomadas por noche; si no responde, queda lo de config.js.
+    // la hoja de reservas manda las mesas tomadas por noche. Tarda unos segundos en responder: mientras tanto se usa
+    // la última lista que este navegador recibió (o la de config.js) y el mapa no deja elegir hasta que llegue.
+    const map = $('.map');
+    let first = true;
+    const ready = () => { if (first) { first = false; map.classList.remove('wait'); message(); } };
     function sheet() {
-      if (!config.hoja || !window.fetch) return;
+      if (!config.hoja || !window.fetch) return ready();
       fetch(config.hoja + '?ocupadas=1').then(r => r.json()).then(d => {
         if (!d || !d.ocupadas) return;
         config.ocupadas = Object.assign({}, config.ocupadas, d.ocupadas);
+        try { localStorage.setItem('arde-ocupadas', JSON.stringify(d.ocupadas)); } catch (e) {}
         occupied();
         message();
-      }).catch(() => {});
+      }).catch(() => {}).then(ready);
+    }
+    try { config.ocupadas = Object.assign({}, config.ocupadas, JSON.parse(localStorage.getItem('arde-ocupadas') || '{}')); occupied(); } catch (e) {}
+    if (config.hoja && window.fetch) {
+      map.classList.add('wait');
+      pick.textContent = 'Buscando las mesas disponibles…';
+      setTimeout(ready, 9000);
     }
     sheet();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) sheet(); });
