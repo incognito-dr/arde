@@ -379,7 +379,7 @@
     all('.map .t').forEach(g => {
       const choose = () => {
         if (g.classList.contains('off')) {
-          pick.textContent = (g.dataset.mesa.startsWith('VIP') ? 'Ese VIP' : 'La mesa ' + g.dataset.mesa) + ' ya no está disponible esa noche. Elige otra.';
+          pick.textContent = (g.dataset.mesa.startsWith('VIP') ? 'El ' + g.dataset.mesa : 'La mesa ' + g.dataset.mesa) + ' ya no está disponible esa noche. Elige otra.';
           return;
         }
         table = table === g.dataset.mesa ? '' : g.dataset.mesa;
@@ -393,10 +393,10 @@
       const group = '';
       const when = night.value ? ' el ' + pretty(night.value) : '';
       const vip = table.startsWith('VIP');
-      const text = (vip ? 'Quiero saber la disponibilidad del VIP en ARDE'
+      const text = (vip ? 'Quiero saber la disponibilidad del ' + table + ' en ARDE'
         : 'Quiero reservar ' + (table ? 'la mesa ' + table : 'una mesa') + ' en ARDE') + when + group + '.';
-      label.textContent = vip ? 'consultar VIP por WhatsApp' : 'reservar por WhatsApp';
-      pick.textContent = vip ? 'VIP · consumo mínimo ' + minimum + ' · disponibilidad por WhatsApp.'
+      label.textContent = vip ? 'consultar ' + table + ' por WhatsApp' : 'reservar por WhatsApp';
+      pick.textContent = vip ? table + ' · consumo mínimo ' + minimum + ' · disponibilidad por WhatsApp.'
         : table ? 'Mesa ' + table + ' · consumo mínimo ' + minimum + '.'
         : 'Toca una mesa del mapa, o reserva sin elegir.';
       if (night.value) {
@@ -415,7 +415,7 @@
         g.classList.toggle('off', is);
         if (is) g.setAttribute('aria-disabled', 'true'); else g.removeAttribute('aria-disabled');
         if (!g.dataset.label) g.dataset.label = g.getAttribute('aria-label');
-        g.setAttribute('aria-label', is ? (g.dataset.mesa.startsWith('VIP') ? 'VIP' : 'Mesa ' + g.dataset.mesa) + ', no disponible' : g.dataset.label);
+        g.setAttribute('aria-label', is ? (g.dataset.mesa.startsWith('VIP') ? g.dataset.mesa : 'Mesa ' + g.dataset.mesa) + ', no disponible' : g.dataset.label);
       });
       if (off.includes(table)) {
         table = '';
@@ -475,6 +475,18 @@
     });
     refresh.push(render);
     render();
+    // la hoja de reservas manda las mesas tomadas por noche; si no responde, queda lo de config.js.
+    function sheet() {
+      if (!config.hoja || !window.fetch) return;
+      fetch(config.hoja + '?ocupadas=1').then(r => r.json()).then(d => {
+        if (!d || !d.ocupadas) return;
+        config.ocupadas = Object.assign({}, config.ocupadas, d.ocupadas);
+        occupied();
+        message();
+      }).catch(() => {});
+    }
+    sheet();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sheet(); });
   }
   if ($('#whatsapp')) booking();
 
