@@ -1,4 +1,4 @@
-window.ARDE_CONFIG = { whatsapp: "18096496048", desde: "2026-12-17", reservas: "whatsapp", llegada: "", hoja: "https://script.google.com/macros/s/AKfycbxLnIfRuUMbc7uptyRDAU6INu6JWr7bIa5jXy4HgMyFK3L0xCMp1_RJogNBwTNZoiKGrQ/exec", ocupadas: {"2026-12-19": ["VIP B", "02", "03", "05", "06", "07", "08", "09", "10", "11", "12", "13", "15"]} };
+window.ARDE_CONFIG = { whatsapp: "18096496048", desde: "2026-12-17", reservas: "whatsapp", llegada: "", hoja: "https://script.google.com/macros/s/AKfycbxLnIfRuUMbc7uptyRDAU6INu6JWr7bIa5jXy4HgMyFK3L0xCMp1_RJogNBwTNZoiKGrQ/exec", ocupadas: {"2026-12-19": ["VIP A", "VIP B", "01", "02", "05", "06", "07", "08", "09", "10", "11", "13", "14", "15"]} };
 // whatsapp: solo dígitos, con código de país. desde: primera noche (AAAA-MM-DD); antes de ese día no se ofrecen fechas.
 // reservas: "whatsapp" (como siempre) o "toi" (el paso 3 registra la reserva en el punto de venta y luego ofrece WhatsApp).
 // llegada: hora fija de llegada que se manda a TOi, "HH:MM" en 24 horas. Mientras esté vacía, "toi" no se enciende.
