@@ -217,6 +217,13 @@
       month.dateTime=iso;
       month.textContent=new Intl.DateTimeFormat('es-DO',{month:'long',timeZone:'UTC'}).format(new Date(iso))+' '+year;
       $('#reserve').setAttribute('aria-label','Reservar mesa para el '+pretty(iso));
+      const ev=$('.date .event');
+      if (ev) {
+        const d=byDay.get(iso)?.dataset || {};
+        ev.replaceChildren();
+        if (d.nombre) { const b=document.createElement('b'); b.textContent=d.nombre; ev.append(b,' · '); }
+        ev.append(d.nota || '');
+      }
       hint.textContent='';
       track.querySelector('[aria-current]')?.removeAttribute('aria-current');
       track.children[i].setAttribute('aria-current','date');
