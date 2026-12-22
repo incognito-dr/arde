@@ -26,7 +26,9 @@
       const delta = (day - start.getUTCDay() + 7) % 7;
       dates.add(iso(start.getTime() + delta * DAY));
     }
-    return { active, dates: [...dates].sort(), current };
+    /* noches cerradas (config.cerradas): no se ofrecen aunque caigan en jueves, viernes o sábado. */
+    const closed = new Set((window.ARDE_CONFIG || {}).cerradas || []);
+    return { active: active.filter(d => !closed.has(d)), dates: [...dates].filter(d => !closed.has(d)).sort(), current };
   }
 
   window.ArdeNoches = { plan, weekday };
