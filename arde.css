@@ -318,6 +318,7 @@ select{appearance:none;display:block;width:100%;height:52px;font-size:clamp(16px
   .foco .controls{margin-top:43svh;max-width:min(50vw,620px);gap:17px;width:100%}
   .foco .turn{order:0}
   .foco .print .art{object-position:center 37%}
+  .foco .print .art[src*="/ms."]{object-position:center 8%}
   .foco .film-sign{width:min(46vw,67svh);top:39%}
   .foco .liner{min-height:84px}
   .foco .date .display,.foco .date time{font-size:21px}
