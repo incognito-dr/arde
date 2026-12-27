@@ -489,17 +489,24 @@
     const map = $('.map');
     let first = true;
     const ready = () => { if (first) { first = false; map.classList.remove('wait'); message(); } };
+    // lo de config.js se suma a lo que manda la hoja: una mesa apagada en cualquiera de los dos queda apagada.
+    const fijas = config.ocupadas || {};
+    const junta = extra => {
+      const out = Object.assign({}, fijas, extra);
+      Object.keys(fijas).forEach(k => { out[k] = Array.from(new Set([].concat(fijas[k], (extra || {})[k] || []))); });
+      return out;
+    };
     function sheet() {
       if (!config.hoja || !window.fetch) return ready();
       fetch(config.hoja + '?ocupadas=1').then(r => r.json()).then(d => {
         if (!d || !d.ocupadas) return;
-        config.ocupadas = Object.assign({}, config.ocupadas, d.ocupadas);
+        config.ocupadas = junta(d.ocupadas);
         try { localStorage.setItem('arde-ocupadas', JSON.stringify(d.ocupadas)); } catch (e) {}
         occupied();
         message();
       }).catch(() => {}).then(ready);
     }
-    try { config.ocupadas = Object.assign({}, config.ocupadas, JSON.parse(localStorage.getItem('arde-ocupadas') || '{}')); occupied(); } catch (e) {}
+    try { config.ocupadas = junta(JSON.parse(localStorage.getItem('arde-ocupadas') || '{}')); occupied(); } catch (e) {}
     if (config.hoja && window.fetch) {
       map.classList.add('wait');
       pick.textContent = 'Buscando las mesas disponibles…';
