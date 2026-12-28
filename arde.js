@@ -138,7 +138,18 @@
   const byDay = new Map(all('[data-dia]',programme).map(link=>[link.dataset.dia,link]));
   const arrow = $('.flyer svg') || $('.out');
   const href = iso => 'mesas.html?dia=' + weekday(iso) + '&fecha=' + iso;
-  const updated = () => plan([...byDay.keys()], config.desde);
+  const extra = config.noches || {};
+  const info = iso => Object.assign({}, byDay.get(iso)?.dataset || {}, extra[iso] || {});
+  const phone10 = n => { const d = String(n).slice(-10); return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6); };
+  const updated = () => plan([...byDay.keys(), ...Object.keys(extra)], config.desde);
+  // noches con tickets (evento aparte): salen en el calendario aunque no se reserven por la web.
+  function shown() {
+    const p = updated();
+    const base = p.active.length ? p.active : p.dates;
+    const first = config.desde && config.desde > p.current ? config.desde : p.current;
+    const special = Object.keys(extra).filter(d => extra[d].tickets && d >= first);
+    return [...new Set([...base, ...special])].sort();
+  }
 
   function inCalendar(iso) {
     const link = byDay.get(iso) || document.createElement('a');
@@ -149,6 +160,14 @@
       const label=document.createElement('time');
       label.dateTime=iso;
       label.textContent=pretty(iso);
+      const d=extra[iso];
+      if (d) {
+        const bits=[d.nombre,d.nota,d.tickets && 'tickets',d.mesas && 'mesas '+phone10(d.mesas)].filter(Boolean);
+        if (bits.length) { const small=document.createElement('small'); small.textContent=bits.join(' · '); label.append(small); }
+        if (d.cover) { const img=new Image(); img.width=176; img.height=220; img.alt=''; img.loading='lazy'; img.src='assets/thumbs/'+d.cover+'.webp'; link.append(img); }
+        if (d.tickets) { link.href=d.tickets; link.target='_blank'; link.rel='noopener'; link.dataset.ext='1'; link.setAttribute('aria-label','Tickets para el '+pretty(iso)); }
+        byDay.set(iso,link);
+      }
       link.append(label,arrow.cloneNode(true));
     }
     return link;
@@ -191,7 +210,7 @@
     const days = { jueves:'jueves', viernes:'viernes', sabado:'sábado' };
     let dates = [], selected = -1, start, outgoing;
     const src = (iso, i) => {
-      const name = byDay.get(iso)?.dataset.cover || covers[i % covers.length];
+      const name = info(iso).cover || covers[i % covers.length];
       return 'assets/portadas/' + name + '.webp';
     };
     function show(index,direction=0) {
@@ -221,7 +240,7 @@
       $('#reserve').setAttribute('aria-label','Reservar mesa para el '+pretty(iso));
       const ev=$('.date .event');
       if (ev) {
-        const d=byDay.get(iso)?.dataset || {};
+        const d=info(iso);
         ev.replaceChildren();
         if (d.nombre) { const b=document.createElement('b'); b.textContent=d.nombre; ev.append(b,' · '); }
         ev.append(d.nota || '');
@@ -230,6 +249,24 @@
       track.querySelector('[aria-current]')?.removeAttribute('aria-current');
       track.children[i].setAttribute('aria-current','date');
       markNight(iso);
+      // noche con tickets: el botón rojo lleva a los tickets y aparece el teléfono de mesas.
+      const sp=info(iso), res=$('#reserve');
+      let tables=$('#tables');
+      if (sp.tickets) {
+        res.href=sp.tickets; res.target='_blank'; res.rel='noopener';
+        res.firstChild.textContent='tickets ';
+        res.setAttribute('aria-label','Comprar tickets para el '+pretty(iso));
+      } else {
+        res.removeAttribute('target'); res.removeAttribute('rel');
+        if (!paper) res.firstChild.textContent='reservar mesa ';
+      }
+      if (sp.tickets && sp.mesas) {
+        if (!tables) { tables=document.createElement('a'); tables.id='tables'; tables.className='action'; res.after(tables); }
+        tables.href='tel:+'+sp.mesas;
+        tables.textContent='mesas '+phone10(sp.mesas);
+        tables.hidden=false;
+      } else if (tables) tables.hidden=true;
+      const send=$('#send'); if (send) send.style.display=sp.tickets ? 'none' : '';
       if (history.state?.night !== iso && location.protocol !== 'file:') {
         history.replaceState({...history.state,night:iso},'');
       }
@@ -244,8 +281,7 @@
     }
     function render() {
       const prev = dates[selected] || history.state?.night || new URLSearchParams(location.search).get('fecha');
-      const {active,dates:next}=updated();
-      dates = active.length ? active : next;
+      dates = shown();
       programme.replaceChildren(...dates.map(inCalendar));
       track.replaceChildren(...dates.map((iso,i)=>{
         const button=document.createElement('button');
@@ -320,8 +356,8 @@
     collection();
   } else {
     function renderCalendar() {
-      const {active,dates}=updated();
-      programme.replaceChildren(...(active.length ? active : dates).map(inCalendar));
+      const dates=shown();
+      programme.replaceChildren(...dates.map(inCalendar));
       const iso=new URLSearchParams(location.search).get('fecha');
       markNight(dates.includes(iso) ? iso : '');
     }
@@ -447,7 +483,10 @@
       expired.hidden = !unavailable;
       night.replaceChildren(...dates.map(d => new Option(pretty(d), d)));
       if (unavailable) {
-        expired.textContent = weekday(preferred) && preferred < current
+        const sp = extra[preferred] || {};
+        expired.textContent = sp.mesas && preferred >= current
+          ? 'Para el ' + pretty(preferred) + ' las mesas se reservan al ' + phone10(sp.mesas) + '.'
+          : weekday(preferred) && preferred < current
           ? 'Esa fecha ya pasó. Elige otra noche.'
           : 'Esa fecha no está en el programa. Elige otra noche.';
         const prompt = new Option('elige una fecha', '');
@@ -462,7 +501,7 @@
     }
     programme.addEventListener('click',event=>{
       const link=event.target.closest('[data-dia]');
-      if(!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if(!link || link.dataset.ext || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       if (updated().dates.includes(link.dataset.dia)) {
         night.value=link.dataset.dia;
